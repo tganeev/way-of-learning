@@ -1,0 +1,1017 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+    background: #f9f6f0;
+    color: #2c3e4e;
+    line-height: 1.7;
+}
+
+/* ===== ЯПОНСКАЯ ПАЛИТРА ===== */
+:root {
+    --shu: #b22222;
+    --ha: #2e8b57;
+    --ri: #1a2c3c;
+    --gold: #c6a43f;
+    --paper: #f9f6f0;
+    --ink: #2c3e4e;
+    --sumi: #1a1e24;
+}
+
+/* ===== ТИПОГРАФИКА ===== */
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #2c3e4e;
+}
+
+p, li, span {
+    color: #2c3e4e;
+}
+
+.kanji {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--shu);
+    display: inline-block;
+    line-height: 1;
+}
+
+.kanji-large {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--shu);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ===== ЗАГРУЗЧИК ===== */
+.loading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: var(--paper);
+    color: var(--shu);
+    font-size: 1.2rem;
+}
+
+.spinner {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--shu);
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.navbar {
+    background: rgba(249, 246, 240, 0.97);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 0.8rem 2rem;
+    border-bottom: 2px solid var(--gold);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.logo .kanji {
+    font-size: 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+
+.nav-link i {
+    color: var(--shu);
+    font-size: 1rem;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: rgba(178, 34, 34, 0.08);
+    color: var(--shu);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--shu);
+    cursor: pointer;
+}
+
+/* ===== ГЕРОЙ ===== */
+.hero {
+    padding: 160px 0 80px;
+    background: linear-gradient(135deg, #1a2c3c 0%, #2c3e4e 100%);
+    color: white;
+    position: relative;
+    margin-top: 70px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M20 30 L80 30 L80 40 L20 40 Z M30 50 L70 50 L70 60 L30 60 Z M40 70 L60 70 L60 80 L40 80 Z" fill="white"/><circle cx="50" cy="15" r="3" fill="white"/><circle cx="20" cy="80" r="2" fill="white"/><circle cx="85" cy="70" r="2" fill="white"/></svg>');
+    background-size: 50px;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    margin-bottom: 1.5rem;
+}
+
+.hero-sub {
+    font-size: 1.2rem;
+    letter-spacing: 8px;
+    color: var(--gold);
+    display: block;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+    color: white;
+    font-weight: 800;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    color: rgba(255,255,255,0.9);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--shu);
+    color: white;
+    border: 2px solid var(--shu);
+}
+
+.btn-primary:hover {
+    background: #8b1a1a;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(178, 34, 34, 0.3);
+}
+
+.btn-secondary {
+    background: var(--gold);
+    color: var(--ink);
+    border: 2px solid var(--gold);
+}
+
+.btn-secondary:hover {
+    background: var(--gold);
+    color: var(--ink);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(198, 164, 63, 0.4);
+}
+
+/* ===== СЕКЦИИ ===== */
+.section {
+    padding: 100px 0;
+    background: white;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--ink);
+    position: relative;
+}
+
+.section-title::after {
+    content: '◈';
+    display: block;
+    font-size: 2rem;
+    color: var(--gold);
+    margin: 10px auto;
+    line-height: 1;
+}
+
+.section-subtitle {
+    display: block;
+    text-align: center;
+    color: var(--shu);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ===== SHU HA RI PREVIEW ===== */
+.philosophy-preview {
+    background: white;
+    border-bottom: 1px solid rgba(198, 164, 63, 0.2);
+}
+
+.shuhari-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.shuhari-item {
+    text-align: center;
+    padding: 2rem;
+}
+
+.shuhari-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #2c3e4e;
+}
+
+.shuhari-item p {
+    color: #4a5a6a;
+    line-height: 1.8;
+}
+
+.shuhari-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 900;
+    color: white;
+    border-radius: 50%;
+}
+
+.shuhari-icon.shu {
+    background: var(--shu);
+    box-shadow: 0 5px 20px rgba(178, 34, 34, 0.3);
+}
+
+.shuhari-icon.ha {
+    background: var(--ha);
+    box-shadow: 0 5px 20px rgba(46, 139, 86, 0.3);
+}
+
+.shuhari-icon.ri {
+    background: var(--ri);
+    box-shadow: 0 5px 20px rgba(26, 44, 60, 0.3);
+}
+
+/* ===== НОВЫЙ ДИЗАЙН SHU HA RI ===== */
+.method-section {
+    background: white;
+}
+
+.method-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.shuhari-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 50px 0;
+}
+
+.shuhari-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.shuhari-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(178, 34, 34, 0.1);
+}
+
+.shuhari-card-header {
+    padding: 30px 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.shu-card .shuhari-card-header {
+    background: linear-gradient(145deg, #fff5f5, #ffffff);
+    border-bottom: 3px solid #b22222;
+}
+
+.ha-card .shuhari-card-header {
+    background: linear-gradient(145deg, #f0f9f0, #ffffff);
+    border-bottom: 3px solid #2e8b57;
+}
+
+.ri-card .shuhari-card-header {
+    background: linear-gradient(145deg, #f0f5fa, #ffffff);
+    border-bottom: 3px solid #1a2c3c;
+}
+
+.shuhari-kanji {
+    font-size: 4rem;
+    font-weight: 900;
+    display: block;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.shu-card .shuhari-kanji {
+    color: #b22222;
+}
+
+.ha-card .shuhari-kanji {
+    color: #2e8b57;
+}
+
+.ri-card .shuhari-kanji {
+    color: #1a2c3c;
+}
+
+.shuhari-card-header h3 {
+    font-size: 2rem;
+    margin: 5px 0 5px;
+    color: #2c3e4e;
+    font-weight: 700;
+}
+
+.shuhari-sub {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #666;
+    font-weight: 600;
+}
+
+.shuhari-card-body {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.shuhari-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #4a5a6a;
+    margin-bottom: 20px;
+}
+
+.shuhari-practice {
+    background: #f8f5f0;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 4px solid #c6a43f;
+}
+
+.practice-label {
+    font-weight: 700;
+    color: #1a2c3c;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.practice-text {
+    font-size: 1rem;
+    color: #2c3e4e;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.shuhari-skills {
+    list-style: none;
+    margin-top: auto;
+}
+
+.shuhari-skills li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: #3a4a5a;
+}
+
+.shuhari-skills i {
+    color: #c6a43f;
+    font-size: 1.1rem;
+}
+
+.method-quote {
+    max-width: 700px;
+    margin: 60px auto 0;
+    text-align: center;
+    padding: 30px;
+    background: rgba(178, 34, 34, 0.02);
+    border-radius: 20px;
+    border-left: 5px solid #b22222;
+    font-style: italic;
+}
+
+.method-quote i {
+    font-size: 2rem;
+    color: #b22222;
+    opacity: 0.3;
+    margin-bottom: 1rem;
+}
+
+.method-quote p {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #2c3e4e;
+}
+
+.method-quote span {
+    color: #666;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+/* ===== СТОИМОСТЬ ===== */
+.pricing-section {
+    background: #f5f0e8;
+}
+
+.pricing-subtitle {
+    text-align: center;
+    color: var(--shu);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.pricing-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid rgba(198, 164, 63, 0.2);
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(178, 34, 34, 0.1);
+    border-color: var(--gold);
+}
+
+.pricing-card.featured {
+    border: 2px solid var(--gold);
+    transform: scale(1.03);
+}
+
+.pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--shu);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pricing-icon {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.pricing-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--ink);
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--shu);
+    margin-bottom: 0.5rem;
+}
+
+.pricing-period {
+    color: #5a6a7a;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.pricing-features {
+    list-style: none;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.pricing-features li {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #2c3e4e;
+}
+
+.pricing-features i {
+    color: var(--ha);
+}
+
+.btn-pricing {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--ink);
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-pricing:hover {
+    background: var(--shu);
+    transform: translateY(-2px);
+}
+
+/* Додзё правила */
+.dojo-rules {
+    max-width: 800px;
+    margin: 4rem auto 0;
+    text-align: center;
+}
+
+.dojo-rules h3 {
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.rules-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    text-align: left;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.7);
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+}
+
+.rule-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--shu);
+    min-width: 50px;
+    text-align: center;
+}
+
+.rule-item p {
+    color: #2c3e4e;
+    margin: 0;
+}
+
+/* ===== КОНТАКТЫ ===== */
+.contact-section {
+    background: white;
+}
+
+.contact-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    font-size: 1.1rem;
+    color: #5a6a7a;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-info-card {
+    background: #f5f0e8;
+    padding: 2.5rem;
+    border-radius: 16px;
+    border-bottom: 4px solid var(--shu);
+}
+
+.contact-info-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-list {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+}
+
+.contact-list i {
+    width: 24px;
+    color: var(--shu);
+    font-size: 1.2rem;
+}
+
+.contact-list span {
+    color: #2c3e4e;
+}
+
+.contact-quote {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--ink);
+    color: white;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.contact-quote i {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.contact-quote p {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: white;
+}
+
+.contact-form-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+    border: 1px solid rgba(198, 164, 63, 0.2);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    background: white;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198, 164, 63, 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--shu);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: #8b1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(178, 34, 34, 0.3);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-agreement {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: #5a6a7a;
+    text-align: center;
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+    background: #1a1e24;
+    color: white;
+    padding: 4rem 0 2rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-section p {
+    color: #adb5bd;
+    line-height: 1.8;
+    background: #2a2e34;
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #c6a43f;
+    margin-top: 0.5rem;
+    max-width: 90%;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #adb5bd;
+}
+
+.footer-links a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+.contact-social {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: var(--shu);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: var(--shu);
+    transform: translateY(-3px);
+    color: white;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: white;
+}
+
+.footer-bottom p {
+    color: white;
+}
+
+.footer-credits {
+    margin-top: 0.5rem;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 992px) {
+    .shuhari-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 1.5rem;
+        flex-direction: column;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        border-bottom: 3px solid var(--gold);
+    }
+    
+    .nav-menu.active {
+        display: flex;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .shuhari-mini {
+        grid-template-columns: 1fr;
+    }
+    
+    .shuhari-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .rules-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
